@@ -25,5 +25,5 @@ Firstly, create an instance of the class. If the programmer has decided on a fie
     // Field centric drive
     HolonomicDrive drive = new HolonomicDrive(frequency, gyro);
 
-   // Robot centric drive
-   HolonomicDrive drive = new HolonomicDrive(frequency);
+    // Robot centric drive
+    HolonomicDrive drive = new HolonomicDrive(frequency);
