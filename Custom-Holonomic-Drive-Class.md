@@ -48,3 +48,31 @@ Adding a wheel with no encoder is the same, but without most of the parameters. 
 Once all of the wheels are added, call init().  Assuming your drive train makes physical sense, this will go on without a hitch and the drive train will be ready for use.  Now, you can use the drive method to specify the Robot's velocity in the x direction and the y direction, and its angular velocity.  So, if you want to simultaneously move forward at 1 in/s, right at 1 in/s, and rotate at 1 rad/s, call 
 
     drive.drive(1, 1, 1);
+
+## Derivation
+
+To start, here is an explanation of how a wheeler with rollers moves.  Normally, when a wheel is driven by a motor, it moved perpendicular to its axis.  However, a wheeler with rollers necessarily slips along the direction perpendicular to the axis of the roller, so the velocity of a mecanum wheel is solely along the roller axis.  Now, the component of the velocity perpendicular to this axis of the wheel (the direction it normally points for wheels without rollers) is given by the ordinary formula for velocity - distance divided by time.  Since the distance traveled in one period (the time required to complete a full rotation) is the circumference of the wheel, and since frequency is the reciprocal of period, the velocity of a wheel with rollers along the direction perpendicular to wheel axis is v = d/t = 2*pi*R/T = 2*pi*f*R = omega * R.  Here, omega is called the angular frequency and is defined as 2*pi*f.
+
+So, using trigonometry, if the roller angle is called phi, the velocity of the wheel along the roller axis, driven at angular velocity omega, is v = -omega*R*sin(phi), where the negative sign is added so that positive rotations of the wheel move the robot backwards.  
+
+The question we want to solve is the following:  If we want the robot to have a given velocity and angular velocity, what angular velocities do the wheels need to have?  Assuming the robot is a rigid body (it cannot deform), the velocity of any point (x, y) on the robot must be equal to the robots velocity, plus an additional term due to the robots rotation.  Therefore, we can calculate the velocity that a wheel must have to get the robot to move the way that we are requiring.
+
+Now, since the wheels can only control the velocity along the roller axis, we will take the component of velocity along this axis and discard the rest.  It is assumed that this discarded component will be provided by the motion of the other wheels dragging the one in question along.  Rather than using trig, vector analysis is used here.  A vector is simply an arrow that has both a magnitude (a length) and a direction.  Using the wheel angle given as a parameter, a unit vector (magnitude of one) along the wheel's axis can be computed as
+
+a_x = cos(wheelAngle)
+a_y = sin(wheelAngle)
+
+Then, this vector can be rotated through by the angle that the roller axis makes with the wheel axis to obtain a unit vector in the direction of the roller axis.  To rotate a vector through a coordinate system (called an active rotation), multiply it by a matrix:
+
+[ cos(theta) -sin(theta) ]
+[ sin(theta) cos(theta)  ] 
+
+Now, to find the component of velocity along the roller axis, take the dot product of the wheel velocity we calculated from the robot velocity with this unit vector.  
+
+Finally, use the original formula to calculate omega for this wheel.
+
+omega = -v/sin(phi)R
+
+Where v is the velocity of the wheel along the roller axis, found from the above dot product.  Now, this procedure can be repeated for all of the wheels, and we know how fast to spin each wheel.  This value is then either given to the PID controller in a closed loop control system, or divided by the maximum wheel angular velocity (so that it ranges from -1 to 1) and fed directly to the Jaguar speed controller.
+
+One additional preliminary step is required for a field centric drive.  This derivation assumed that the velocity specified was relative to the robot, but if we know that robot's heading from a gyro, we can specify it in terms of the driver, then simply rotate that vector by the opposite of the robots heading using the above matrix.
