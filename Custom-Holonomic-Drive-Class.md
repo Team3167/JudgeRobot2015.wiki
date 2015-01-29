@@ -10,4 +10,20 @@ However, although a differential drive train offers the advantage of improved tr
 
 ## Why not use the supplied WPILib code?
 
-The WPILib is the library of java classes useful for FRC applications 
+The WPILib is the library of java classes useful for FRC applications, and in most cases their classes work for anything we would like to do.  However, in this case, RobotDrive does not meet what we need from our drive train.  Firstly, by writing a more general program, we can ensure that future years that experiment with different drives will not need to develop new code for them, or re-derive the formulas we already have.  Additionally, it is impossible to guarantee that any drive train will be assembled perfectly.  For example, consider the possibility that a wheel is placed slightly off of its desired position.  Normally, this would negatively affect the driving of the robot.  However, this custom class will account for this possibility, and calculate a different signal to send to that motor.  
+
+Additionally, this program will use direct encoder feedback from the wheels to allow PID controllers to control the wheels.  This will allow (hopefully) for smoother driving.
+
+## How should the class be used?
+
+The programmer does not need to understand how this class caries out its calculations in order to use it.  This section is intended to provide an overview of how to create an object of the class, and what methods to call to get it working.
+
+The programmer should decide at this point if the driving should be field-centric or robot-centric.  A robot-centric drive is one that ignores the robots current heading.  So, pushing forward on the joystick will cause to move in the direction it is 'looking', even if that means towards the driver.  Additionally, if the robot if facing the driver, pushing right on the joystick will cause the robot to move left, since it is backwards.  This is a simpler system, since it requires no gyroscope.  However, attempting to drive a robot backwards in this manner on a field can prove to be extremely difficult, and so another option may be sought.  A field-centric drive system moves the robot based on the directions on the field, and thus do not depend on the robot's heading.  For example, pushing forward on the joystick causes the robot to move away from the driver, even if it is facing the driver.  Furthermore, pushing left causes the robot to move left, even if facing the driver.
+
+Firstly, create an instance of the class. If the programmer has decided on a field-centric drive, ensure that a gyroscope is passed as a parameter.
+
+    // Field centric drive
+    HolonomicDrive drive = new HolonomicDrive(frequency, gyro);
+
+   // Robot centric drive
+   HolonomicDrive drive = new HolonomicDrive(frequency);
