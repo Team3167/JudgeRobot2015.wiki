@@ -75,4 +75,4 @@ omega = -v/sin(phi)R
 
 Where v is the velocity of the wheel along the roller axis, found from the above dot product.  Now, this procedure can be repeated for all of the wheels, and we know how fast to spin each wheel.  This value is then either given to the PID controller in a closed loop control system, or divided by the maximum wheel angular velocity (so that it ranges from -1 to 1) and fed directly to the Jaguar speed controller.
 
-One additional preliminary step is required for a field centric drive.  This derivation assumed that the velocity specified was relative to the robot, but if we know that robot's heading from a gyro, we can specify it in terms of the driver, then simply rotate that vector by the opposite of the robots heading using the above matrix. mark is a bitch
+One additional preliminary step is required for a field centric drive.  This derivation assumed that the velocity specified was relative to the robot, but if we know that robot's heading from a gyro, we can specify it in terms of the driver, then simply rotate that vector by the opposite of the robots heading using the above matrix.
