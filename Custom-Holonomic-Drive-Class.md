@@ -32,8 +32,15 @@ What is the frequency parameter?  This specifies how often the controller cycles
 
 Now that the drive is created, call the addWheel method inside of drive to add a wheel for every wheel on the robot.  There are two ways to do this:  with or without encoders.  When there is no encoder, the type of control is called 'open loop,' and if there is one, it's called 'closed loop.'
 
+    // Add a wheel with a closed loop control
     public void addWheel(double xPos, double yPos, double wheelAngle, double rollerAngle,
         int motorChannel, int encoderChannelA, int encoderChannelB, boolean encoderReversed,
         double pulsesPerRev, double encoderGearRatio, double radius,
         double maxRotateSpeed, double frequency, double Kp, double Ki, 
         double Kd, double maxIntegral, double maxOutput, double cutoff)  
+
+Measure xPos and yPos as the x and y coordinates of the wheel from the center of the robot (in inches).  The wheel angle is the angle made by the wheel's axis with the x-axis  (So, standard mecanum drive has this angle equal to 0 degrees).  The roller angle is slightly trickier.  Look at the roller touching the ground, and the angle between the roller axis and the wheel's axis is the roller angle (Again, on a mecanum wheel, this is either 45 degrees or -45 degrees).  The encoder gear ratio is the number of times the wheel rotates per encoder rotation (usually just one).  maxRotateSpeed is the maximum angular velocity of the wheel (See "Numbers" page for more on this).
+
+'Frequency' is the same from before, the cycle frequency of the controller.  Kp, Ki, Kd, maxIntegral, and maxOutput are for the PIDController that will be handling the wheel.  See the page on PIDControllers for information on this.  Finally, cutoff is the cutoff frequency for the lowpass digital filter, see the page on filtering for more on this.
+
+Adding a wheel with no encoder is the same, but without most of the parameters.  Your IDE should show you what you need to enter.
