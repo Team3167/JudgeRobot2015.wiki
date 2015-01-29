@@ -44,3 +44,7 @@ Measure xPos and yPos as the x and y coordinates of the wheel from the center of
 'Frequency' is the same from before, the cycle frequency of the controller.  Kp, Ki, Kd, maxIntegral, and maxOutput are for the PIDController that will be handling the wheel.  See the page on PIDControllers for information on this.  Finally, cutoff is the cutoff frequency for the lowpass digital filter, see the page on filtering for more on this.
 
 Adding a wheel with no encoder is the same, but without most of the parameters.  Your IDE should show you what you need to enter.
+
+Once all of the wheels are added, call init().  Assuming your drive train makes physical sense, this will go on without a hitch and the drive train will be ready for use.  Now, you can use the drive method to specify the Robot's velocity in the x direction and the y direction, and its angular velocity.  So, if you want to simultaneously move forward at 1 in/s, right at 1 in/s, and rotate at 1 rad/s, call 
+
+    drive.drive(1, 1, 1);
