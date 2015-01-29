@@ -27,3 +27,13 @@ Firstly, create an instance of the class. If the programmer has decided on a fie
 
     // Robot centric drive
     HolonomicDrive drive = new HolonomicDrive(frequency);
+
+What is the frequency parameter?  This specifies how often the controller cycles every second.  As of 2015, this 60 Hz.  Ensure that you check this every year that a new controller is introduced.
+
+Now that the drive is created, call the addWheel method inside of drive to add a wheel for every wheel on the robot.  There are two ways to do this:  with or without encoders.  When there is no encoder, the type of control is called 'open loop,' and if there is one, it's called 'closed loop.'
+
+        public void addWheel(double xPos, double yPos, double wheelAngle, double rollerAngle,
+            int motorChannel, int encoderChannelA, int encoderChannelB, boolean encoderReversed,
+            double pulsesPerRev, double encoderGearRatio, double radius,
+            double maxRotateSpeed, double frequency, double Kp, double Ki, 
+            double Kd, double maxIntegral, double maxOutput, double cutoff)  
